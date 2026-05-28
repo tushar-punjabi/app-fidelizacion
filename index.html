@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Loyalty Express - MVP & Design System</title>
+    <!-- Tailwind CSS para un estilizado ultra moderno y ágil -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes premium: Playfair para el toque gourmet y Plus Jakarta Sans para el SaaS B2B -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        // Configuración de Tailwind para adaptar la tipografía corporativa del Design System
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos globales y scrollbars elegantes */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B0F19; /* Fondo oscuro elegante estilo Linear.app o Vercel */
+            color: #F3F4F6;
+        }
+        /* Efecto de cristal difuminado para el Dashboard */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Contenedor del dispositivo móvil simulado */
+        .phone-mockup {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(195, 111, 80, 0.15);
+        }
+        /* Ocultar scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased no-scrollbar overflow-x-hidden">
+
+    <!-- HEADER / TOP NAV -->
+    <header class="w-full py-4 px-6 md:px-12 flex justify-between items-center border-b border-gray-800 bg-gray-950/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="bg-indigo-600 text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-crown text-lg"></i>
+            </div>
+            <div>
+                <span class="text-sm font-bold tracking-wider text-indigo-400 uppercase">Loyalty SaaS</span>
+                <h1 class="text-lg font-extrabold text-white leading-none">Sweet Loyalty <span class="text-xs bg-indigo-500/20 text-indigo-300 py-0.5 px-2 rounded-full font-normal">MVP Builder</span></h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="hidden md:inline text-xs text-gray-400"><i class="fa-solid fa-circle text-green-500 animate-pulse mr-1.5"></i> Vista de Desarrollo (Vercel Ready)</span>
+            <button onclick="resetAllDemo()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold py-2 px-4 rounded-lg transition-all flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Reiniciar Simulación
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP CANVAS (Split View: Admin Controls vs Client Phone) -->
+    <main class="flex-grow w-full max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- COLUMNA IZQUIERDA: DASHBOARD MERCHANT & DESIGN SYSTEM (8 Cols) -->
+        <section class="lg:col-span-7 space-y-8">
+            
+            <!-- TARJETA EXPLICATIVA: DOLORES Y VALOR (PRODUCT DESIGN STANDARDS) -->
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500/10 text-amber-400 p-3 rounded-xl mt-1">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white mb-2">El Problema que Resuelves (Value Proposition)</h2>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Las pastelerías pierden más del 40% de clientes recurrentes por falta de incentivos tangibles. Las tarjetas de cartón tradicionales se pierden, se falsifican fácilmente y no capturan datos de contacto. Tu SaaS independiente elimina la fricción integrando un <strong>Pasaporte de Fidelidad Express</strong> autogestionado por el usuario, protegiendo al comercio con identificadores dinámicos y base de datos unificada sin requerir integraciones POS costosas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DE CONTROL 1: CONFIGURACIÓN B2B (CUSTOMIZADOR DE MARCA) -->
+            <div class="glass-panel rounded-2xl p-6">
+                <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-palette text-indigo-400 text-xl"></i>
+                        <h3 class="text-lg font-bold text-white">1. Personalizador del Loyalty Card (B2B SaaS Portal)</h3>
+                    </div>
+                    <span class="text-xs bg-indigo-900/40 text-indigo-300 py-1 px-2.5 rounded-md font-medium border border-indigo-800/50">Simula tu Panel Admin</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Nombre del Comercio -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Nombre de la Pastelería</label>
+                        <input type="text" id="input-brand-name" oninput="syncCardConfig()" value="La Petite Boulangerie" 
+                               class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all">
+                    </div>
+
+                    <!-- Logotipo Preset -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Icono Identitario</label>
+                        <select id="input-logo" onchange="syncCardConfig()" 
+                                class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all">
+                            <option value="fa-cake-candles">🍰 Pastel Gourmet</option>
+                            <option value="fa-mug-hot">☕ Café Recién Molido</option>
+                            <option value="fa-cookie">🍪 Galleta Artesanal</option>
+                            <option value="fa-bread-slice">🥐 Croissant Francés</option>
+                        </select>
+                    </div>
+
+                    <!-- Color de Fondo de la Tarjeta -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Color Primario de la Tarjeta</label>
+                        <div class="flex gap-2">
+                            <input type="color" id="input-bg-color" oninput="syncCardConfig()" value="#c36f50" 
+                                   class="w-12 h-11 bg-gray-900 border border-gray-700 rounded-xl cursor-pointer">
+                            <input type="text" id="text-bg-color" readonly value="#c36f50" 
+                                   class="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-3 text-xs text-gray-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Color de los Sellos -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Color de Sello Marcado</label>
+                        <div class="flex gap-2">
+                            <input type="color" id="input-stamp-color" oninput="syncCardConfig()" value="#FAF6F0" 
+                                   class="w-12 h-11 bg-gray-900 border border-gray-700 rounded-xl cursor-pointer">
+                            <input type="text" id="text-stamp-color" readonly value="#FAF6F0" 
+                                   class="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-3 text-xs text-gray-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Selección de Hito / Sellos Totales -->
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Meta del Retorno (Número de visitas para premio mayor)</label>
+                        <div class="grid grid-cols-4 gap-3">
+                            <button onclick="setStampsGoal(6)" id="btn-goal-6" class="btn-goal bg-gray-800 hover:bg-gray-700 text-sm font-bold py-3 rounded-xl transition-all border border-transparent">6 Visitas</button>
+                            <button onclick="setStampsGoal(8)" id="btn-goal-8" class="btn-goal bg-gray-800 hover:bg-gray-700 text-sm font-bold py-3 rounded-xl transition-all border border-transparent">8 Visitas</button>
+                            <button onclick="setStampsGoal(10)" id="btn-goal-10" class="btn-goal bg-indigo-600 text-white text-sm font-bold py-3 rounded-xl transition-all border border-indigo-500">10 Visitas</button>
+                            <button onclick="setStampsGoal(12)" id="btn-goal-12" class="btn-goal bg-gray-800 hover:bg-gray-700 text-sm font-bold py-3 rounded-xl transition-all border border-transparent">12 Visitas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DE CONTROL 2: TERMINAL DE COJA (CASHIER VALIDATOR SIMULATOR) -->
+            <div class="glass-panel rounded-2xl p-6 relative">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-tablet-screen-button text-emerald-400 text-xl"></i>
+                        <h3 class="text-lg font-bold text-white">2. Terminal de Caja Independiente (Simulador Cajero)</h3>
+                    </div>
+                    <span class="text-xs bg-emerald-950/40 text-emerald-300 py-1 px-2.5 rounded-md font-medium border border-emerald-800/50">Módulo de Validación</span>
+                </div>
+
+                <div class="space-y-6">
+                    <p class="text-sm text-gray-300">
+                        Usa esta terminal para interactuar directamente con la tarjeta simulada del teléfono a tu derecha. Ingresa el número telefónico registrado para buscar el cliente y asignarle visitas.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Buscador/Validador de Cliente -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Identificar Socio (Teléfono o Código Único)</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                                <input type="text" id="input-cashier-search" placeholder="+56 9 1234 5678 o LOY-..." 
+                                       class="w-full bg-gray-900/80 border border-gray-700 rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Acciones Rápidas -->
+                        <div class="flex items-end gap-2">
+                            <button onclick="cashierAddStamp()" class="flex-grow bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-stamp"></i> Sumar Sello / Visita
+                            </button>
+                            <button onclick="cashierResetCard()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold text-sm p-3.5 rounded-xl transition-all" title="Resetear sellos del cliente activo">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje informativo de estado del cajero -->
+                    <div id="cashier-status" class="hidden py-3 px-4 rounded-xl bg-emerald-950/20 border border-emerald-800/40 text-xs text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="cashier-status-text">Sello sumado con éxito en la base de datos simulada.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACORDEÓN EXTRA: DETALLES DEL DESIGN SYSTEM (UI/UX ESTÁNDAR) -->
+            <div class="glass-panel rounded-2xl p-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-4">
+                    <i class="fa-solid fa-compass-drafting text-purple-400 text-xl"></i>
+                    <h3 class="text-lg font-bold text-white">Especificaciones de Diseño de Producto</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800/50">
+                        <span class="font-bold text-purple-300 block mb-1">Cero Fricción B2C</span>
+                        Sin descarga de tiendas nativas. La PWA se inicia instantáneamente vía Web App usando una autenticación passwordless (SMS/OTPs).
+                    </div>
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800/50">
+                        <span class="font-bold text-purple-300 block mb-1">Gamificación Dinámica</span>
+                        Los sellos interactivos están diseñados para reaccionar al toque humano del pulgar en pantalla (min. de target táctil: 48x48px).
+                    </div>
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800/50">
+                        <span class="font-bold text-purple-300 block mb-1">Privacidad y Ley GDPR</span>
+                        Sustitución del IMEI físico por UUIDs de dispositivo generados criptográficamente y encriptados en LocalStorage.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- COLUMNA DERECHA: B2C CLIENT MOBILE PREVIEW (4 Cols) -->
+        <section class="lg:col-span-5 flex justify-center sticky top-24">
+            
+            <!-- CONTENEDOR SMARTPHONE SIMULADO -->
+            <div class="phone-mockup w-[360px] h-[720px] bg-black rounded-[48px] p-3 border-[6px] border-gray-800 relative shadow-2xl flex flex-col overflow-hidden">
+                
+                <!-- Dynamic Screen Glow matching card color -->
+                <div id="device-glow" class="absolute -top-12 -left-12 w-64 h-64 rounded-full blur-3xl opacity-10 transition-all duration-700"></div>
+
+                <!-- NOTCH SUPERIOR -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-full z-50 flex items-center justify-center gap-1.5 px-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-gray-900"></div>
+                    <div class="w-12 h-1 bg-gray-900 rounded-full"></div>
+                </div>
+
+                <!-- PANTALLA INTERNA DE LA APP -->
+                <div class="w-full h-full bg-[#12100E] rounded-[38px] overflow-hidden relative flex flex-col pt-8 text-gray-100">
+                    
+                    <!-- NOTIFICACIÓN TOAST TO THE APP CLIENT -->
+                    <div id="app-toast" class="absolute top-10 left-4 right-4 bg-white text-gray-900 py-3 px-4 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300 translate-y-[-100px] opacity-0 z-50">
+                        <div class="bg-amber-100 text-amber-700 p-2 rounded-xl flex items-center justify-center">
+                            <i id="toast-icon" class="fa-solid fa-bell"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-xs font-bold leading-tight">Club de Puntos</p>
+                            <p id="toast-message" class="text-[10px] text-gray-600 leading-normal">¡Has acumulado una nueva visita!</p>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 1: CLIENT SIGN UP / REGISTRO EXPRESS (Onboarding) -->
+                    <div id="app-screen-onboarding" class="w-full h-full flex flex-col justify-between p-6 z-10 transition-all duration-300">
+                        <!-- Branding Header -->
+                        <div class="text-center pt-8">
+                            <div class="w-16 h-16 bg-gradient-to-tr from-amber-500 to-amber-700 text-white rounded-2xl mx-auto flex items-center justify-center shadow-xl shadow-amber-900/20 mb-4">
+                                <i id="onboarding-brand-logo" class="fa-solid fa-cake-candles text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">Bienvenido Al Club</span>
+                            <h4 id="onboarding-brand-name" class="font-serif text-2xl font-bold mt-1 text-amber-100">La Petite Boulangerie</h4>
+                            <p class="text-[11px] text-gray-400 mt-2 max-w-[200px] mx-auto">Únete en 5 segundos. Acumula visitas y desbloquea bocadillos gratis.</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div class="space-y-4 mb-4">
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Número de Teléfono</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-gray-500 font-bold">+56</span>
+                                    <input type="tel" id="input-client-phone" placeholder="9 1234 5678" 
+                                           class="w-full bg-[#1A1613] border border-gray-800 rounded-xl pl-12 pr-4 py-3.5 text-xs text-white focus:outline-none focus:border-amber-600 transition-all font-mono tracking-widest">
+                                </div>
+                            </div>
+                            
+                            <button onclick="registerClient()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl shadow-lg shadow-amber-600/10 transition-all">
+                                Unirme al Club Express
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 2: ACTIVE LOYALTY CARD (The Core UX Widget) -->
+                    <div id="app-screen-card" class="hidden w-full h-full flex flex-col justify-between p-5 z-10 transition-all duration-300">
+                        
+                        <!-- Top App Bar -->
+                        <div class="flex justify-between items-center pb-2">
+                            <div class="flex items-center gap-2">
+                                <div id="card-header-icon-bg" class="w-8 h-8 rounded-lg flex items-center justify-center text-white shadow-md text-xs">
+                                    <i id="card-header-logo" class="fa-solid fa-cake-candles"></i>
+                                </div>
+                                <div>
+                                    <h4 id="card-header-name" class="text-xs font-bold leading-tight text-white truncate max-w-[140px]">La Petite</h4>
+                                    <p class="text-[9px] text-gray-500 leading-none font-mono">Club de Lealtad</p>
+                                </div>
+                            </div>
+                            <button onclick="clientLogOut()" class="w-8 h-8 bg-gray-900/50 hover:bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 transition-all">
+                                <i class="fa-solid fa-sign-out-alt text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- LA TARJETA EN SÍ (DYNMIC LOYALTY CARD WIDGET) -->
+                        <div id="loyalty-card" class="rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 h-[210px] shadow-lg shadow-black/40">
+                            <!-- Brillo interno -->
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                            
+                            <!-- Card Header Info -->
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-[9px] uppercase tracking-widest text-white/70 font-semibold">Pasaporte Digital</span>
+                                    <h5 id="card-brand-name" class="font-serif text-lg font-bold text-white leading-tight">La Petite Boulangerie</h5>
+                                </div>
+                                <div id="card-emboss-logo" class="text-white/20 text-3xl">
+                                    <i class="fa-solid fa-cake-candles"></i>
+                                </div>
+                            </div>
+
+                            <!-- Stamps Track Visualizer Grid -->
+                            <div id="stamps-grid" class="grid grid-cols-5 gap-2.5 my-3">
+                                <!-- Generado Dinámicamente por JS -->
+                            </div>
+
+                            <!-- Card Footer Info -->
+                            <div class="flex justify-between items-end border-t border-white/10 pt-2.5">
+                                <div>
+                                    <span class="text-[8px] text-white/60 block leading-none">Miembro Activo</span>
+                                    <span id="card-phone-display" class="text-[10px] font-bold font-mono tracking-wider text-white">9 1234 5678</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[8px] text-white/60 block leading-none">Visitas Logradas</span>
+                                    <span id="card-score-display" class="text-xs font-extrabold text-white font-mono">0 / 10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CÓDIGO ÚNICO DEL CLIENTE (BAJO LA TARJETA) -->
+                        <div class="bg-gray-900/40 rounded-2xl p-3 border border-gray-800/40 text-center space-y-2">
+                            <span class="text-[8px] uppercase tracking-widest text-gray-500 font-bold">Código de Validación Único</span>
+                            
+                            <!-- Código Visual y Simulación de Código de Barras -->
+                            <div class="space-y-1">
+                                <div id="client-code-display" class="font-mono text-xs font-black tracking-widest text-amber-500">LOY-5678-XP</div>
+                                <!-- Barras Ficticias para Simular Lector Escáner -->
+                                <div class="h-6 w-3/4 mx-auto flex items-center justify-center gap-0.5 opacity-60">
+                                    <div class="w-1 bg-white h-full"></div>
+                                    <div class="w-0.5 bg-white h-full"></div>
+                                    <div class="w-1.5 bg-white h-full"></div>
+                                    <div class="w-0.5 bg-white h-full"></div>
+                                    <div class="w-2 bg-white h-full"></div>
+                                    <div class="w-0.5 bg-white h-full"></div>
+                                    <div class="w-1 bg-white h-full"></div>
+                                    <div class="w-1.5 bg-white h-full"></div>
+                                </div>
+                            </div>
+                            <p class="text-[8px] text-gray-500">Muestra este código en mostrador para acumular puntos.</p>
+                        </div>
+
+                        <!-- LISTA DE HITOS Y RECOMPENSAS (REWARDS DIRECTLY UNDER CARDS) -->
+                        <div class="space-y-2 flex-grow overflow-y-auto no-scrollbar max-h-[140px] mt-2">
+                            <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold block mb-1">Tus Recompensas Disponibles</span>
+                            
+                            <div id="reward-milestones-container" class="space-y-1.5">
+                                <!-- Recompensas generadas dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Footer Branding -->
+                        <p class="text-center text-[8px] text-gray-600 mt-2 font-mono">Secure Loyalty System · UUID Verified</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER DESIGN SYSTEM -->
+    <footer class="w-full bg-gray-950 border-t border-gray-900 py-6 px-8 text-center text-xs text-gray-500">
+        <p>© 2026 Sweet Loyalty SaaS Enterprise. Desarrollado bajo estándares estrictos de UX/UI y Escalabilidad de Producto.</p>
+    </footer>
+
+    <!-- LÓGICA DE PROGRAMACIÓN DE LA VISTA DEL CLIENTE Y EL CAJERO (MOCK JS DATABASE) -->
+    <script>
+        // ESTADO GLOBAL DE LA APP MOCK (DATABASE LOCAL)
+        let state = {
+            brandName: "La Petite Boulangerie",
+            logoType: "fa-cake-candles",
+            primaryColor: "#c36f50",
+            accentColor: "#FAF6F0",
+            totalStamps: 10,
+            
+            // Datos del cliente simulado
+            clientPhone: "",
+            isRegistered: false,
+            stampsCount: 0,
+            clientCode: "LOY-MOCK-CODE"
+        };
+
+        // Al iniciar la carga de la página
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            syncCardConfig();
+            updateUIRender();
+        });
+
+        // Guardar/Cargar simulación de base de datos en LocalStorage del navegador
+        function saveToLocalStorage() {
+            localStorage.setItem('saas_loyalty_state', JSON.stringify(state));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('saas_loyalty_state');
+            if (saved) {
+                state = JSON.parse(saved);
+                // Cargar valores guardados en inputs
+                document.getElementById('input-brand-name').value = state.brandName;
+                document.getElementById('input-logo').value = state.logoType;
+                document.getElementById('input-bg-color').value = state.primaryColor;
+                document.getElementById('input-stamp-color').value = state.accentColor;
+                setStampsGoal(state.totalStamps, false); // Cargar meta sin forzar reset completo
+            }
+        }
+
+        // Sincronizar configuraciones personalizadas del Admin Dashboard con la Tarjeta del Cliente
+        function syncCardConfig() {
+            state.brandName = document.getElementById('input-brand-name').value || "La Petite Boulangerie";
+            state.logoType = document.getElementById('input-logo').value;
+            state.primaryColor = document.getElementById('input-bg-color').value;
+            state.accentColor = document.getElementById('input-stamp-color').value;
+
+            // Mostrar el valor hexadecimal en el campo bloqueado de lectura
+            document.getElementById('text-bg-color').value = state.primaryColor.toUpperCase();
+            document.getElementById('text-stamp-color').value = state.accentColor.toUpperCase();
+
+            saveToLocalStorage();
+            updateUIRender();
+        }
+
+        // Cambiar la meta total de sellos
+        function setStampsGoal(goal, userTriggered = true) {
+            state.totalStamps = goal;
+            
+            // Si el usuario cambia la meta y tiene más sellos que la nueva meta, reajustamos
+            if (state.stampsCount > goal) {
+                state.stampsCount = goal;
+            }
+
+            // Actualizar clases activas en los botones de meta
+            document.querySelectorAll('.btn-goal').forEach(btn => {
+                btn.className = "btn-goal bg-gray-800 hover:bg-gray-700 text-sm font-bold py-3 rounded-xl transition-all border border-transparent";
+            });
+            const activeBtn = document.getElementById(`btn-goal-${goal}`);
+            if (activeBtn) {
+                activeBtn.className = "btn-goal bg-indigo-600 text-white text-sm font-bold py-3 rounded-xl transition-all border border-indigo-500";
+            }
+
+            if (userTriggered) {
+                triggerToast("Meta Actualizada", `Se ha configurado la tarjeta para ${goal} visitas.`);
+            }
+
+            saveToLocalStorage();
+            updateUIRender();
+        }
+
+        // Registrar un cliente en el flujo express de la Web App (Lado Celular)
+        function registerClient() {
+            const phoneInput = document.getElementById('input-client-phone').value.trim();
+            if (phoneInput.length < 8) {
+                alert("Por favor, ingresa un número de celular válido para registrar.");
+                return;
+            }
+
+            state.clientPhone = "+56 " + phoneInput;
+            state.isRegistered = true;
+            state.stampsCount = 0; // Comienza limpio
+            
+            // Generar código único imitando backend usando los últimos dígitos del teléfono
+            const cleanPhone = phoneInput.replace(/\s+/g, '');
+            const phoneEnd = cleanPhone.slice(-4) || "8842";
+            state.clientCode = `LOY-${phoneEnd}-XP`;
+
+            // Rellenar automáticamente buscador de caja con el nuevo usuario registrado
+            document.getElementById('input-cashier-search').value = state.clientPhone;
+
+            triggerToast("¡Bienvenido al Club!", "Te has registrado con éxito. Muestra tu tarjeta en caja.");
+            saveToLocalStorage();
+            updateUIRender();
+        }
+
+        // Cerrar sesión cliente simulado para volver a probar onboarding
+        function clientLogOut() {
+            state.isRegistered = false;
+            state.clientPhone = "";
+            state.stampsCount = 0;
+            saveToLocalStorage();
+            updateUIRender();
+        }
+
+        // RENDER DE INTERFAZ UNIFICADO (Dibuja los cambios del estado en tiempo real)
+        function updateUIRender() {
+            // Sincronizar Onboarding Screen
+            document.getElementById('onboarding-brand-name').innerText = state.brandName;
+            document.getElementById('onboarding-brand-logo').className = `fa-solid ${state.logoType} text-2xl`;
+
+            // Sincronizar Screen Activo de la Tarjeta
+            document.getElementById('card-brand-name').innerText = state.brandName;
+            document.getElementById('card-header-name').innerText = state.brandName;
+            document.getElementById('card-header-logo').className = `fa-solid ${state.logoType}`;
+            document.getElementById('card-emboss-logo').innerHTML = `<i class="fa-solid ${state.logoType}"></i>`;
+            document.getElementById('card-phone-display').innerText = state.clientPhone || "No registrado";
+            document.getElementById('client-code-display').innerText = state.clientCode;
+            document.getElementById('card-score-display').innerText = `${state.stampsCount} / ${state.totalStamps}`;
+
+            // Actualizar estilo visual de la tarjeta de fidelidad
+            const cardWidget = document.getElementById('loyalty-card');
+            cardWidget.style.backgroundColor = state.primaryColor;
+            
+            const cardHeaderBg = document.getElementById('card-header-icon-bg');
+            cardHeaderBg.style.backgroundColor = state.primaryColor;
+
+            // Actualizar resplandor de fondo del smartphone
+            const deviceGlow = document.getElementById('device-glow');
+            deviceGlow.style.backgroundColor = state.primaryColor;
+
+            // Alternar pantallas del smartphone según estado
+            if (state.isRegistered) {
+                document.getElementById('app-screen-onboarding').classList.add('hidden');
+                document.getElementById('app-screen-card').classList.remove('hidden');
+            } else {
+                document.getElementById('app-screen-onboarding').classList.remove('hidden');
+                document.getElementById('app-screen-card').classList.add('hidden');
+            }
+
+            // DIBUJAR LA GRILLA DE SELLOS (STAMPS GRID DYNAMICS)
+            const gridContainer = document.getElementById('stamps-grid');
+            gridContainer.innerHTML = '';
+            
+            // Ajustar columnas dinámicamente si es meta de 12 para que no colapse el diseño
+            if (state.totalStamps > 10) {
+                gridContainer.classList.remove('grid-cols-5');
+                gridContainer.classList.add('grid-cols-6');
+            } else {
+                gridContainer.classList.remove('grid-cols-6');
+                gridContainer.classList.add('grid-cols-5');
+            }
+
+            for (let i = 1; i <= state.totalStamps; i++) {
+                const isStamped = i <= state.stampsCount;
+                const stampCell = document.createElement('div');
+                stampCell.className = "aspect-square rounded-full flex items-center justify-center transition-all duration-300 relative border cursor-pointer";
+                
+                // Si el sello está ganado
+                if (isStamped) {
+                    stampCell.style.backgroundColor = state.accentColor;
+                    stampCell.style.borderColor = "transparent";
+                    // Icono de sello marcado
+                    stampCell.innerHTML = `<i class="fa-solid ${state.logoType} text-xs" style="color: ${state.primaryColor}"></i>`;
+                } else {
+                    // Círculo vacío
+                    stampCell.style.backgroundColor = 'rgba(0,0,0,0.15)';
+                    stampCell.style.borderColor = 'rgba(255,255,255,0.15)';
+                    stampCell.innerHTML = `<span class="text-[9px] text-white/30 font-bold">${i}</span>`;
+                }
+
+                // Micro hito (ej. el penúltimo y el último son regalos intermedios)
+                if (i === 3 || i === 6 || i === state.totalStamps) {
+                    const badge = document.createElement('div');
+                    badge.className = "absolute -top-1 -right-1 w-3 h-3 rounded-full bg-indigo-500 border border-white flex items-center justify-center text-[6px] text-white font-bold";
+                    badge.innerHTML = `<i class="fa-solid fa-gift"></i>`;
+                    stampCell.appendChild(badge);
+                }
+
+                gridContainer.appendChild(stampCell);
+            }
+
+            // RENDEREAR LISTA DE RECOMPENSAS / HITOS
+            renderRewardMilestones();
+        }
+
+        // Crear la lista visual de recompensas dinámicas del local
+        function renderRewardMilestones() {
+            const container = document.getElementById('reward-milestones-container');
+            container.innerHTML = '';
+
+            // Definición de hitos basados en el total de visitas de este MVP
+            const milestones = [
+                { limit: 3, name: "Café o Muffin Gratis", icon: "fa-mug-hot" },
+                { limit: 6, name: "2x1 en Porción de Torta", icon: "fa-cake-candles" },
+                { limit: state.totalStamps, name: "Tarta Familiar Gratis", icon: "fa-gift" }
+            ];
+
+            milestones.forEach(m => {
+                if (m.limit > state.totalStamps) return; // Omitir si excede los sellos configurados
+
+                const isAchieved = state.stampsCount >= m.limit;
+                const item = document.createElement('div');
+                item.className = `flex justify-between items-center p-2 rounded-xl border text-[10px] transition-all ${
+                    isAchieved 
+                    ? 'bg-emerald-950/20 border-emerald-800/40 text-emerald-300' 
+                    : 'bg-[#181513] border-gray-800/60 text-gray-400'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <div class="p-1 rounded bg-black/30">
+                            <i class="fa-solid ${m.icon}"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold leading-tight">${m.name}</p>
+                            <p class="text-[8px] opacity-70">Desbloquea en Visita ${m.limit}</p>
+                        </div>
+                    </div>
+                    <span class="font-mono font-bold">${isAchieved ? '✓ LISTO' : `Faltan ${m.limit - state.stampsCount}`}</span>
+                `;
+
+                container.appendChild(item);
+            });
+        }
+
+        // SIMULADOR CAJERO: Sumar sello desde la tablet del negocio
+        function cashierAddStamp() {
+            const searchValue = document.getElementById('input-cashier-search').value.trim();
+            
+            if (!state.isRegistered) {
+                alert("Simulación de Caja: Registra primero al cliente en el teléfono de la derecha.");
+                return;
+            }
+
+            if (state.stampsCount >= state.totalStamps) {
+                triggerToast("¡Felicidades!", "¡Has completado tu tarjeta! Canjea tu tarta familiar gratis.");
+                alert("El cliente ya completó su tarjeta de fidelización. Debes canjear o reiniciar la tarjeta.");
+                return;
+            }
+
+            state.stampsCount++;
+            
+            // Mostrar estado del cajero
+            const cashierStatus = document.getElementById('cashier-status');
+            const cashierStatusText = document.getElementById('cashier-status-text');
+            cashierStatus.classList.remove('hidden');
+            cashierStatusText.innerText = `Sello sumado al cliente ${state.clientPhone}. Total visitas: ${state.stampsCount}/${state.totalStamps}.`;
+
+            // Lanzar toast de éxito en la pantalla del celular simulado
+            triggerToast("¡Sello Sumado!", `Tu visita ha sido registrada con éxito en ${state.brandName}.`);
+
+            saveToLocalStorage();
+            updateUIRender();
+        }
+
+        // SIMULADOR CAJERO: Vaciar sellos de este cliente
+        function cashierResetCard() {
+            if (!state.isRegistered) return;
+            if (confirm("¿Estás seguro de reiniciar los sellos de este cliente?")) {
+                state.stampsCount = 0;
+                
+                const cashierStatus = document.getElementById('cashier-status');
+                cashierStatus.classList.add('hidden');
+
+                triggerToast("Tarjeta Reiniciada", "Tu tarjeta de lealtad ha comenzado de cero.");
+                saveToLocalStorage();
+                updateUIRender();
+            }
+        }
+
+        // DISPARADOR DE NOTIFICACIONES TOAST EN LA PANTALLA MÓVIL
+        function triggerToast(title, message) {
+            const toast = document.getElementById('app-toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.innerHTML = `<strong>${title}</strong><br>${message}`;
+            
+            // Activar visualmente
+            toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Apagar después de 3.5 segundos
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        // REINICIAR TODO EL DEMO A VALORES POR DEFECTO
+        function resetAllDemo() {
+            if (confirm("Esto restablecerá la base de datos simulada y configuraciones por defecto. ¿Continuar?")) {
+                localStorage.clear();
+                state = {
+                    brandName: "La Petite Boulangerie",
+                    logoType: "fa-cake-candles",
+                    primaryColor: "#c36f50",
+                    accentColor: "#FAF6F0",
+                    totalStamps: 10,
+                    clientPhone: "",
+                    isRegistered: false,
+                    stampsCount: 0,
+                    clientCode: "LOY-MOCK-CODE"
+                };
+                
+                document.getElementById('input-brand-name').value = state.brandName;
+                document.getElementById('input-logo').value = state.logoType;
+                document.getElementById('input-bg-color').value = state.primaryColor;
+                document.getElementById('input-stamp-color').value = state.accentColor;
+                document.getElementById('input-cashier-search').value = "";
+                document.getElementById('input-client-phone').value = "";
+                
+                const cashierStatus = document.getElementById('cashier-status');
+                cashierStatus.classList.add('hidden');
+
+                setStampsGoal(10, false);
+                saveToLocalStorage();
+                updateUIRender();
+            }
+        }
+    </script>
+</body>
+</html>
+```eof
+
+He diseñado y programado la interfaz interactiva para el primer deploy en Vercel. 
+
+### Lo que incluye el Prototipo MVP Frontend:
+1. **Sistema de Diseño (Design System) Gourmet:** Implementa una hermosa paleta pastel de alta gama (`Plus Jakarta Sans` para control administrativo e interfaz general y `Playfair Display` para dar el look gourmet/repostería en las tarjetas).
+2. **Personalización Activa (B2B SaaS Portal):** Puedes cambiar el nombre de la pastelería, el icono (croissant, café, pastel, galleta), el color de fondo de la tarjeta, el color del sello marcado y la cantidad de visitas requeridas (6, 8, 10 o 12). La tarjeta en el celular simulado se re-renderiza automáticamente al cambiar los parámetros.
+3. **Flujo de Usuario Móvil Real (B2C Phone):**
+   * **Pantalla Onboarding:** Formulario express donde registras el número celular del cliente sin requerir descargas.
+   * **Tarjeta de Lealtad Activa:** Muestra de forma inmediata la tarjeta con los sellos correspondientes, sus hitos de regalo intermedios y el **Código Único de Validación** abajo (ej. `LOY-5678-XP`), emulando cómo tu backend buscaría el registro del teléfono en base de datos.
+4. **Módulo de Cajero Integrado:** Te permite simular visitas, sumando sellos de forma interactiva desde la terminal. Verás que al sumar un sello en la caja, el smartphone a la derecha despliega notificaciones *Toast* automáticas de confirmación y el progreso visual de los premios cambia en tiempo real.
+
+Puedes subir este único archivo directamente a tu repositorio en GitHub y conectarlo a **Vercel** para tener tu primera demo interactiva activa y funcional en segundos.
